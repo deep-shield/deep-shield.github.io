@@ -142,6 +142,11 @@
   </section>
 
   <section>
+    <h2>In Honor</h2>
+    <div class="quote">“Respect to <b>Dr. Alan Solomon</b> — the pioneer who taught the world to dissect computer viruses at the code level. Creator of Dr. Solomon's Anti-Virus Toolkit, he laid the foundations of modern antivirus research. We stand on his shoulders.”</div>
+  </section>
+
+  <section>
     <h2>Live Prototype</h2>
     <div class="terminal" id="term">
       <div class="bar">
@@ -239,14 +244,24 @@
 
   // ===== LIVE TERMINAL: rotating analysis session =====
   const lines = [
+    ['<span class="dim">[*]</span> session dedicated to <b>Dr. Alan Solomon</b> — father of modern antivirus', ''],
     ['<span class="dim">$ ./analyze sample.bin</span>', ''],
-    ['<span class="dim">[*]</span> loading sample: <b>trojan_sample.exe</b>', ''],
+    ['<span class="dim">[*]</span> loading sample: <b>trojan_sample.exe</b> (2.4 MB)', ''],
+    ['<span class="dim">[*]</span> computing hashes: MD5 / SHA-256 … done', ''],
     ['<span class="dim">[*]</span> PE header parsed · 14 sections · entry 0x1A2B', ''],
+    ['<span class="dim">[*]</span> extracting strings (ASCII + UTF-16)… 1,204 found', ''],
     ['<span class="dim">[+]</span> imports resolved: <b>12 functions</b>', ''],
+    ['<span class="dim">[+]</span> sections entropy: .text 7.1 · .data 6.8 · <span class="warn">UPX-like 7.9</span>', ''],
     ['<span class="warn">[!]</span> heuristic: <b>packer detected</b> (UPX-like)', 'warn'],
     ['<span class="dim">[+]</span> unpacking in memory… done', ''],
+    ['<span class="dim">[+]</span> APIs of interest: <b>CreateRemoteThread · WriteProcessMemory</b>', ''],
     ['<span class="err">[!]</span> persistence: <b>Run key + scheduled task</b>', 'err'],
+    ['<span class="dim">[+]</span> behavior: <b>process injection into explorer.exe</b>', ''],
+    ['<span class="dim">[+]</span> network artifacts: <b>hardcoded C2 domain</b> (defanged)', ''],
+    ['<span class="dim">[+]</span> YARA rules matched: <b>3 rules</b>', ''],
+    ['<span class="dim">[+]</span> sandbox run: <b>2/2 behaviors reproduced</b>', ''],
     ['<span class="dim">[+]</span> signature match: <b>GENERIC.Trojan.4471</b>', ''],
+    ['<span class="dim">[+]</span> report generated: <b>analysis_report.txt</b>', ''],
     ['<span class="dim">&gt; decompiling main()…</span><span class="cursor">▊</span>', ''],
   ];
   const chips = { scan:0, parse:1, heur:2, sign:3 };
@@ -260,10 +275,10 @@
   function termTick() {
     const [html, cls] = lines[li];
     termOut.insertAdjacentHTML('beforeend', html + '\n');
-    if (li === 0) setChip('scan', '');
-    if (li === 2) setChip('parse', '');
-    if (li === 4) setChip('heur', 'warn');
-    if (li === 7) setChip('sign', '');
+    if (li === 1) setChip('scan', '');
+    if (li === 4) setChip('parse', '');
+    if (li === 8) setChip('heur', 'warn');
+    if (li === 15) setChip('sign', '');
     li = (li + 1) % lines.length;
     if (li === 0) termOut.innerHTML = '';
     setTimeout(termTick, 1100 + Math.random()*700);

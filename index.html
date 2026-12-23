@@ -80,16 +80,32 @@
 
   @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
 
-  /* ===== ШУТОЧНЫЕ КОТИРОВКИ ===== */
-  .quotes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  @media (max-width:640px){ .quotes{grid-template-columns:1fr;} }
-  .qcard { background:#0d1217; border:1px solid #232c35; border-radius:10px; padding:16px; }
-  .qname { font-size:13px; color:#8b949e; font-weight:600; }
-  .qprice { font-size:26px; font-weight:700; margin-top:6px; font-family:Consolas,monospace; }
-  .qchange { font-size:14px; margin-top:2px; font-family:Consolas,monospace; }
+  /* ===== ШУТОЧНЫЕ КОТИРОВКИ (как на скриншоте) ===== */
+  .quote-main { background:#0d1217; border:1px solid #232c35; border-radius:12px; padding:18px; margin-bottom:16px; }
+  .qcrumb { color:#8b949e; font-size:14px; }
+  .qbig { font-size:34px; font-weight:700; margin-top:6px; font-family:Consolas,monospace; }
+  .qcur { font-size:15px; color:#8b949e; font-weight:400; }
+  .qchange { font-size:15px; margin-top:4px; font-family:Consolas,monospace; }
   .qchange.up { color:#5cff8a; } .qchange.down { color:#ff7b72; }
-  .qchart { width:100%; height:70px; margin-top:10px; background:#0a0f14; border-radius:6px; }
-  .qtime { font-size:11px; color:#5c6a75; margin-top:6px; font-family:Consolas,monospace; }
+  .qdate { font-size:12px; color:#6e7a85; margin-top:6px; }
+  .qtabs { display:flex; gap:4px; margin-top:14px; flex-wrap:wrap; }
+  .qtabs span { font-size:12px; color:#8b949e; padding:5px 12px; border-radius:6px; }
+  .qtabs span.active { color:#5cff8a; background:#12241a; }
+  .qchartwrap { margin-top:12px; }
+  .qchart { width:100%; height:110px; background:#0a0f14; border-radius:6px; }
+  .qchart .grid { stroke:#1c242c; stroke-width:1; }
+  .qaxis { display:flex; justify-content:space-between; font-size:11px; color:#5c6a75; margin-top:4px; font-family:Consolas,monospace; }
+  .qconvert { display:flex; gap:8px; align-items:center; margin-top:14px; flex-wrap:wrap; }
+  .qbox { background:#11161c; border:1px solid #2a333d; border-radius:8px; padding:10px 16px;
+          font-family:Consolas,monospace; font-size:15px; color:#c9d1d9; }
+  .qeq { color:#6e7a85; font-size:18px; }
+  .qmore { display:inline-block; margin-top:14px; color:#5cff8a; text-decoration:none; font-size:14px; }
+  .qmore:hover { text-decoration:underline; }
+  .pct-table { width:100%; border-collapse:collapse; margin-top:6px; }
+  .pct-table td, .pct-table th { text-align:left; padding:9px 14px; border-bottom:1px solid #1c242c; font-size:14px; }
+  .pct-table th { color:#6e7a85; font-weight:600; }
+  .pct-table td.up { color:#5cff8a; font-family:Consolas,monospace; }
+  .pct-table td.down { color:#ff7b72; font-family:Consolas,monospace; }
   .disclaimer { font-size:12px; color:#5c6a75; margin-top:12px; font-style:italic; }
   footer { text-align:center; color:#3d4750; padding:34px 0 0; font-size:12px; }
 </style>
@@ -193,59 +209,106 @@
   <section>
     <div class="panel-head">📈 Market Watch <span style="font-weight:400;color:#6e7a85;font-size:12px">(just for fun)</span></div>
     <div class="panel-body">
-      <div class="quotes">
-        <div class="qcard">
-          <div class="qname">📺 ПОРОНОЯ · PORONOYA</div>
-          <div class="qprice" style="color:#5cff8a"><span id="gamerNum">1 024</span> ПРОСМОТРОВ</div>
-          <div class="qchange up" id="gamerPct">+0,00 % сегодня</div>
+
+      <div class="quote-main">
+        <div class="qcrumb">Котировки › ПОРОНОЯ</div>
+        <div class="qbig" style="color:#5cff8a"><span id="gamerNum">1 024</span> <span class="qcur">ПРОСМОТРОВ</span></div>
+        <div class="qchange up" id="gamerPct">+0,00 (+0,00 %)↑ сегодня</div>
+        <div class="qdate">сейчас · Шутка, не финансовая рекомендация</div>
+        <div class="qtabs"><span class="active">1Д</span><span>5ДН</span><span>1МЕС</span><span>6МЕС</span><span>САН</span><span>1ГОД</span><span>5ЛЕТ</span><span>МАКС.</span></div>
+        <div class="qchartwrap">
           <svg class="qchart" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <line class="grid" x1="0" y1="20" x2="300" y2="20"/>
+            <line class="grid" x1="0" y1="40" x2="300" y2="40"/>
+            <line class="grid" x1="0" y1="60" x2="300" y2="60"/>
             <polyline id="gamerLine" fill="none" stroke="#5cff8a" stroke-width="2"
               points="0,70 50,66 100,68 150,60 200,64 250,58 300,60"/>
           </svg>
-          <div class="qtime">тренд сегодня · 1Д 5ДН 1МЕС</div>
+          <div class="qaxis"><span>00:00</span><span>07:00</span><span>14:00</span><span>сейчас</span></div>
         </div>
-        <div class="qcard">
-          <div class="qname">📥 ТОРРЕНТЫ · TORRENTS</div>
-          <div class="qprice" style="color:#ff7b72"><span id="torrentNum">512</span> GB</div>
-          <div class="qchange down" id="torrentPct">-0,00 % сегодня</div>
+        <div class="qconvert">
+          <span class="qbox">1</span>
+          <span class="qbox">ПОРОНОЯ ▾</span>
+          <span class="qeq">=</span>
+          <span class="qbox" id="gamerNum2">1 024</span>
+          <span class="qbox">ПРОСМОТРОВ ▾</span>
+        </div>
+        <a class="qmore" href="#">ПОРОНОЯ: подробнее ›</a>
+      </div>
+
+      <div class="quote-main">
+        <div class="qcrumb">Котировки › ТОРРЕНТЫ</div>
+        <div class="qbig" style="color:#ff7b72"><span id="torrentNum">512</span> <span class="qcur">GB</span></div>
+        <div class="qchange down" id="torrentPct">-0,00 (-0,00 %)↓ сегодня</div>
+        <div class="qdate">сееды: 0 · Шутка, не финансовая рекомендация</div>
+        <div class="qtabs"><span class="active">1Д</span><span>5ДН</span><span>1МЕС</span><span>6МЕС</span><span>САН</span><span>1ГОД</span><span>5ЛЕТ</span><span>МАКС.</span></div>
+        <div class="qchartwrap">
           <svg class="qchart" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <line class="grid" x1="0" y1="20" x2="300" y2="20"/>
+            <line class="grid" x1="0" y1="40" x2="300" y2="40"/>
+            <line class="grid" x1="0" y1="60" x2="300" y2="60"/>
             <polyline id="torrentLine" fill="none" stroke="#ff7b72" stroke-width="2"
               points="0,20 50,24 100,22 150,30 200,26 250,34 300,30"/>
           </svg>
-          <div class="qtime">сееды: 0 · скачано: скоро ноль</div>
+          <div class="qaxis"><span>00:00</span><span>07:00</span><span>14:00</span><span>сейчас</span></div>
         </div>
+        <div class="qconvert">
+          <span class="qbox">1</span>
+          <span class="qbox">ТОРРЕНТ ▾</span>
+          <span class="qeq">=</span>
+          <span class="qbox" id="torrentNum2">512</span>
+          <span class="qbox">GB ▾</span>
+        </div>
+        <a class="qmore" href="#" style="color:#ff7b72">ТОРРЕНТЫ: подробнее ›</a>
       </div>
+
+      <table class="pct-table">
+        <tr><th>Период</th><th>ПОРОНОЯ</th><th>ТОРРЕНТЫ</th></tr>
+        <tr><td>1Д</td><td class="up" id="p0">+0,00 %</td><td class="down" id="t0">-0,00 %</td></tr>
+        <tr><td>5ДН</td><td class="up" id="p1">+0,00 %</td><td class="down" id="t1">-0,00 %</td></tr>
+        <tr><td>1МЕС</td><td class="up" id="p2">+0,00 %</td><td class="down" id="t2">-0,00 %</td></tr>
+        <tr><td>6МЕС</td><td class="up" id="p3">+0,00 %</td><td class="down" id="t3">-0,00 %</td></tr>
+        <tr><td>1ГОД</td><td class="up" id="p4">+0,00 %</td><td class="down" id="t4">-0,00 %</td></tr>
+        <tr><td>5ЛЕТ</td><td class="up" id="p5">+0,00 %</td><td class="down" id="t5">-0,00 %</td></tr>
+        <tr><td>МАКС.</td><td class="up" id="p6">+0,00 %</td><td class="down" id="t6">-0,00 %</td></tr>
+      </table>
       <p class="disclaimer">Шутка. Через 5 секунд пороноя взлетит вверх как бешеная, а торренты упадут вниз как бешеные. Никаких реальных котировок.</p>
     </div>
   </section>
 
   <script>
   (function(){
-    var gNum=document.getElementById('gamerNum'), gPct=document.getElementById('gamerPct');
-    var tNum=document.getElementById('torrentNum'), tPct=document.getElementById('torrentPct');
-    var gLine=document.getElementById('gamerLine'), tLine=document.getElementById('torrentLine');
-    var gStart=[[0,70],[50,66],[100,68],[150,60],[200,64],[250,58],[300,60]];
-    var gEnd  =[[0,70],[50,66],[100,60],[150,40],[200,20],[250,8],[300,2]];
-    var tStart=[[0,20],[50,24],[100,22],[150,30],[200,26],[250,34],[300,30]];
-    var tEnd  =[[0,20],[50,24],[100,30],[150,44],[200,60],[250,72],[300,78]];
-    function lerp(a,b,t){return a+(b-a)*t;}
-    function interp(A,B,t){return A.map(function(p,i){return p[0]+','+lerp(p[1],B[i][1],t);}).join(' ');}
-    function fmt(n){return n.toLocaleString('ru-RU');}
+    var multG = [999999, 450000, 120000, 55000, 12000, 999, 77];
+    var multT = [100, 99, 95, 90, 80, 60, 40];
+    function fmt(n){ return n.toLocaleString('ru-RU'); }
+    function setText(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
+    var gStart = [[0,70],[50,66],[100,68],[150,60],[200,64],[250,58],[300,60]];
+    var gEnd   = [[0,70],[50,66],[100,60],[150,40],[200,20],[250,8],[300,2]];
+    var tStart = [[0,20],[50,24],[100,22],[150,30],[200,26],[250,34],[300,30]];
+    var tEnd   = [[0,20],[50,24],[100,30],[150,44],[200,60],[250,72],[300,78]];
+    function lerp(a,b,t){ return a+(b-a)*t; }
+    function interp(A,B,t){ return A.map(function(p,i){ return p[0]+','+lerp(p[1],B[i][1],t); }).join(' '); }
     setTimeout(function(){
-      var t0=null, dur=2200;
+      var t0 = null, dur = 2200;
       function frame(now){
-        if(t0===null)t0=now;
-        var t=Math.min(1,(now-t0)/dur), e=t*t*(3-2*t);
-        gLine.setAttribute('points',interp(gStart,gEnd,e));
-        tLine.setAttribute('points',interp(tStart,tEnd,e));
-        gNum.textContent=fmt(Math.round(lerp(1024,3905669,e)));
-        gPct.textContent='+'+fmt(Math.round(lerp(0,999999,e)))+' % сегодня';
-        tNum.textContent=fmt(Math.round(lerp(512,0,e)));
-        tPct.textContent='-'+fmt(Math.round(lerp(0,100,e)))+' % сегодня';
-        if(t<1)requestAnimationFrame(frame);
+        if (t0 === null) t0 = now;
+        var t = Math.min(1,(now-t0)/dur), e = t*t*(3-2*t);
+        document.getElementById('gamerLine').setAttribute('points', interp(gStart,gEnd,e));
+        document.getElementById('torrentLine').setAttribute('points', interp(tStart,tEnd,e));
+        var g = fmt(Math.round(lerp(1024,3905669,e)));
+        setText('gamerNum', g); setText('gamerNum2', g);
+        setText('gamerPct', '+'+fmt(Math.round(lerp(0,61217,e)))+' (+'+fmt(Math.round(lerp(0,999999,e)))+' %)↑ сегодня');
+        var tor = fmt(Math.round(lerp(512,0,e)));
+        setText('torrentNum', tor); setText('torrentNum2', tor);
+        setText('torrentPct', '-'+fmt(Math.round(lerp(0,61217,e)))+' (-'+fmt(Math.round(lerp(0,100,e)))+' %)↓ сегодня');
+        for (var i=0; i<multG.length; i++){
+          setText('p'+i, '+'+fmt(Math.round(multG[i]*e))+' %');
+          setText('t'+i, '-'+fmt(Math.round(multT[i]*e))+' %');
+        }
+        if (t<1) requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
-    },5000);
+    }, 5000);
   })();
   </script>
 

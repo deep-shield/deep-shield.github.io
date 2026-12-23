@@ -79,6 +79,18 @@
   .terminal pre .gold { color:#e6c46b; }
 
   @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+
+  /* ===== ШУТОЧНЫЕ КОТИРОВКИ ===== */
+  .quotes { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .quotes{grid-template-columns:1fr;} }
+  .qcard { background:#0d1217; border:1px solid #232c35; border-radius:10px; padding:16px; }
+  .qname { font-size:13px; color:#8b949e; font-weight:600; }
+  .qprice { font-size:26px; font-weight:700; margin-top:6px; font-family:Consolas,monospace; }
+  .qchange { font-size:14px; margin-top:2px; font-family:Consolas,monospace; }
+  .qchange.up { color:#5cff8a; } .qchange.down { color:#ff7b72; }
+  .qchart { width:100%; height:70px; margin-top:10px; background:#0a0f14; border-radius:6px; }
+  .qtime { font-size:11px; color:#5c6a75; margin-top:6px; font-family:Consolas,monospace; }
+  .disclaimer { font-size:12px; color:#5c6a75; margin-top:12px; font-style:italic; }
   footer { text-align:center; color:#3d4750; padding:34px 0 0; font-size:12px; }
 </style>
 </head>
@@ -177,6 +189,66 @@
   </section>
 
   <!-- ===== ЦЕЛЬ ===== -->
+  <!-- ===== ШУТОЧНЫЕ КОТИРОВКИ ===== -->
+  <section>
+    <div class="panel-head">📈 Market Watch <span style="font-weight:400;color:#6e7a85;font-size:12px">(just for fun)</span></div>
+    <div class="panel-body">
+      <div class="quotes">
+        <div class="qcard">
+          <div class="qname">🎮 ГЕЙМЕРСТВО · GAMER XP</div>
+          <div class="qprice" style="color:#5cff8a"><span id="gamerNum">1 024</span> XP</div>
+          <div class="qchange up" id="gamerPct">+0,00 % сегодня</div>
+          <svg class="qchart" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <polyline id="gamerLine" fill="none" stroke="#5cff8a" stroke-width="2"
+              points="0,70 50,66 100,68 150,60 200,64 250,58 300,60"/>
+          </svg>
+          <div class="qtime">живой геймплей · 1Д 5ДН 1МЕС</div>
+        </div>
+        <div class="qcard">
+          <div class="qname">📥 ТОРРЕНТЫ · TORRENTS</div>
+          <div class="qprice" style="color:#ff7b72"><span id="torrentNum">512</span> GB</div>
+          <div class="qchange down" id="torrentPct">-0,00 % сегодня</div>
+          <svg class="qchart" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <polyline id="torrentLine" fill="none" stroke="#ff7b72" stroke-width="2"
+              points="0,20 50,24 100,22 150,30 200,26 250,34 300,30"/>
+          </svg>
+          <div class="qtime">сееды: 0 · скачано: скоро ноль</div>
+        </div>
+      </div>
+      <p class="disclaimer">Шутка. Через 5 секунд геймерство взлетит вверх как бешеное, а торренты упадут вниз как бешеные. Никаких реальных котировок.</p>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    var gNum=document.getElementById('gamerNum'), gPct=document.getElementById('gamerPct');
+    var tNum=document.getElementById('torrentNum'), tPct=document.getElementById('torrentPct');
+    var gLine=document.getElementById('gamerLine'), tLine=document.getElementById('torrentLine');
+    var gStart=[[0,70],[50,66],[100,68],[150,60],[200,64],[250,58],[300,60]];
+    var gEnd  =[[0,70],[50,66],[100,60],[150,40],[200,20],[250,8],[300,2]];
+    var tStart=[[0,20],[50,24],[100,22],[150,30],[200,26],[250,34],[300,30]];
+    var tEnd  =[[0,20],[50,24],[100,30],[150,44],[200,60],[250,72],[300,78]];
+    function lerp(a,b,t){return a+(b-a)*t;}
+    function interp(A,B,t){return A.map(function(p,i){return p[0]+','+lerp(p[1],B[i][1],t);}).join(' ');}
+    function fmt(n){return n.toLocaleString('ru-RU');}
+    setTimeout(function(){
+      var t0=null, dur=2200;
+      function frame(now){
+        if(t0===null)t0=now;
+        var t=Math.min(1,(now-t0)/dur), e=t*t*(3-2*t);
+        gLine.setAttribute('points',interp(gStart,gEnd,e));
+        tLine.setAttribute('points',interp(tStart,tEnd,e));
+        gNum.textContent=fmt(Math.round(lerp(1024,3905669,e)));
+        gPct.textContent='+'+fmt(Math.round(lerp(0,999999,e)))+' % сегодня';
+        tNum.textContent=fmt(Math.round(lerp(512,0,e)));
+        tPct.textContent='-'+fmt(Math.round(lerp(0,100,e)))+' % сегодня';
+        if(t<1)requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    },5000);
+  })();
+  </script>
+
   <section>
     <div class="panel-head">Career Goal</div>
     <div class="panel-body">

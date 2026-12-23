@@ -3,70 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDS — Player Profile</title>
+<title>EDS — Malware Analysis Portfolio</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0b0d10; color:#c9d1d9; font-family:'Segoe UI',Arial,sans-serif; }
-  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  html { scroll-behavior:smooth; }
+  body { background:#080b0e; color:#c9d1d9; font-family:'Segoe UI',Arial,sans-serif; overflow-x:hidden; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
 
-  /* ===== ИГРОВАЯ ШАПКА-ПРОФИЛЬ ===== */
-  .player { display:flex; gap:24px; align-items:center; background:linear-gradient(135deg,#141a20,#0e1418);
-            border:1px solid #2a333d; border-radius:14px; padding:26px; }
-  .avatar { width:110px; height:110px; flex:none; border:2px solid #3a4a3a; border-radius:12px;
-            background:#0a0f0d; display:flex; align-items:center; justify-content:center;
-            box-shadow:0 0 24px #5cff8a22; }
-  .pinfo { flex:1; }
-  .pname { font-size:34px; font-weight:700; color:#e6edf3; letter-spacing:1px; }
-  .ptitle { color:#8b949e; margin-top:4px; font-size:15px; }
-  .plevel { display:inline-block; margin-top:10px; font-family:Consolas,monospace; font-size:13px;
-            color:#0d1117; background:#5cff8a; border-radius:6px; padding:3px 12px; font-weight:700; }
-  .xp { margin-top:12px; height:10px; background:#1a222a; border-radius:6px; overflow:hidden; }
-  .xp > div { height:100%; width:8%; background:linear-gradient(90deg,#0e7a3d,#5cff8a);
-              animation:xpPulse 3s ease-in-out infinite; }
-  @keyframes xpPulse { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.4)} }
-  .xp-label { font-size:11px; color:#5c6a75; margin-top:5px; font-family:Consolas,monospace; }
+  /* ===== ФОН: частицы ===== */
+  .particles { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .particle { position:absolute; width:3px; height:3px; border-radius:50%; background:#5cff8a; opacity:.25;
+              animation:floatDot linear infinite; }
+  @keyframes floatDot {
+    0% { transform:translateY(100vh) scale(1); opacity:0; }
+    10% { opacity:.35; }
+    90% { opacity:.35; }
+    100% { transform:translateY(-10vh) scale(.6); opacity:0; }
+  }
+  .bg-glow { position:fixed; inset:0; z-index:0; pointer-events:none;
+             background:radial-gradient(ellipse 60% 40% at 50% 0%, #5cff8a12, transparent 70%); }
 
-  /* ===== СТАТИСТИКА ===== */
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:18px; }
-  .stat { background:#11161c; border:1px solid #232c35; border-radius:10px; padding:14px 16px; text-align:center; }
-  .stat .v { font-size:24px; font-weight:700; color:#5cff8a; font-family:Consolas,monospace; }
-  .stat .k { font-size:11px; color:#6e7a85; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .content { position:relative; z-index:1; }
+
+  /* ===== HERO ===== */
+  header { text-align:center; padding:80px 0 50px; position:relative; }
+  .shield-wrap { position:relative; width:130px; height:130px; margin:0 auto 26px; }
+  .shield-main { width:100%; height:100%; animation:shieldFloat 4s ease-in-out infinite;
+                 filter:drop-shadow(0 0 14px #5cff8a55); }
+  @keyframes shieldFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .orbit { position:absolute; inset:-16px; border:1px dashed #5cff8a33; border-radius:50%;
+           animation:spin 14s linear infinite; }
+  .orbit.reverse { inset:-30px; animation-duration:22s; animation-direction:reverse; border-color:#e6c46b22; }
+  .orbit .sat { position:absolute; top:-4px; left:50%; width:8px; height:8px; border-radius:50%;
+                background:#5cff8a; box-shadow:0 0 10px #5cff8a; }
+  .orbit.reverse .sat { background:#e6c46b; box-shadow:0 0 10px #e6c46b; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  h1 { font-size:66px; letter-spacing:3px; font-weight:800;
+       background:linear-gradient(90deg,#e6edf3,#5cff8a,#e6c46b,#e6edf3);
+       background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+       animation:gradientShift 7s linear infinite; }
+  @keyframes gradientShift { to { background-position:300% 0; } }
+  .roles { font-family:Consolas,monospace; font-size:19px; color:#5cff8a; margin-top:14px; height:28px; }
+  .cursor { animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50%{opacity:0} }
+  .sub { color:#8b949e; margin-top:16px; font-size:16px; }
+
+  .player-chips { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:24px; }
+  .chip { font-family:Consolas,monospace; font-size:12px; padding:6px 16px; border-radius:20px;
+          border:1px solid #2a333d; background:#11161c; color:#8b949e; transition:all .25s; }
+  .chip:hover { border-color:#5cff8a; color:#5cff8a; transform:translateY(-2px); }
+  .chip.level { background:#5cff8a; color:#080b0e; border-color:#5cff8a; font-weight:700; }
+
+  .cta { margin-top:28px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:10px; text-decoration:none; font-weight:600;
+         font-size:14px; border:1px solid #2a333d; color:#c9d1d9; background:#11161c; transition:all .25s; }
+  .btn:hover { transform:translateY(-3px); border-color:#5cff8a; box-shadow:0 8px 24px #0006; }
+  .btn.discord { background:#5865F2; border-color:#5865F2; color:#fff; }
+  .btn.discord:hover { box-shadow:0 8px 24px #5865F255; }
+  .btn.github { background:#24292f; }
+
+  /* ===== MARQUEE ===== */
+  .marquee { overflow:hidden; border-top:1px solid #1c242c; border-bottom:1px solid #1c242c;
+             padding:14px 0; margin:30px 0 10px; }
+  .marquee-track { display:flex; gap:40px; white-space:nowrap; width:max-content;
+                   animation:marquee 26s linear infinite; }
+  .marquee-track span { font-family:Consolas,monospace; font-size:14px; color:#5cff8a; letter-spacing:2px; }
+  .marquee-track span:nth-child(even) { color:#e6c46b; }
+  @keyframes marquee { to { transform:translateX(-50%); } }
+
+  /* ===== СЕКЦИИ ===== */
+  section { padding:34px 0; }
+  h2 { font-size:28px; margin-bottom:22px; display:flex; align-items:center; gap:12px; color:#e6edf3; }
+  h2::before { content:''; width:26px; height:4px; background:#5cff8a; border-radius:2px; }
+  .panel { background:#0f1418; border:1px solid #1c242c; border-radius:14px; padding:24px;
+           transition:border-color .3s, transform .3s; }
+  .panel:hover { border-color:#5cff8a44; }
+  .panel p { color:#8b949e; line-height:1.75; font-size:14.5px; margin-bottom:10px; }
+  .quote { border-left:3px solid #e6c46b; background:#14170f; padding:14px 18px; border-radius:0 10px 10px 0;
+           color:#c9d1d9; font-style:italic; margin-top:14px; font-size:14px; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+  .card { background:#0f1418; border:1px solid #1c242c; border-radius:14px; padding:22px;
+          transition:transform .3s, border-color .3s, box-shadow .3s; }
+  .card:hover { transform:translateY(-5px); border-color:#5cff8a55; box-shadow:0 12px 30px #0007; }
+  .card h3 { color:#e6edf3; font-size:18px; margin-bottom:8px; }
+  .card p { color:#8b949e; font-size:14px; line-height:1.65; }
+  .card .tag { display:inline-block; font-size:11px; font-family:Consolas,monospace; color:#5cff8a;
+               border:1px solid #5cff8a44; border-radius:20px; padding:2px 10px; margin-top:12px; }
 
   /* ===== ДОСТИЖЕНИЯ ===== */
-  .ach { display:flex; gap:14px; flex-wrap:wrap; margin-top:18px; }
-  .badge { width:64px; height:64px; border-radius:50%; background:#11161c; border:2px solid #2a333d;
+  .ach { display:flex; gap:16px; flex-wrap:wrap; }
+  .badge { width:66px; height:66px; border-radius:50%; background:#0f1418; border:2px solid #2a333d;
            display:flex; align-items:center; justify-content:center; font-size:26px; position:relative;
-           transition:transform .2s, border-color .2s; cursor:default; }
-  .badge:hover { transform:translateY(-4px) scale(1.06); border-color:#5cff8a; }
+           transition:transform .25s, border-color .25s; }
+  .badge:hover { transform:translateY(-5px) scale(1.08); border-color:#5cff8a; }
   .badge.locked { filter:grayscale(1); opacity:.35; }
   .badge .tip { position:absolute; bottom:-22px; left:50%; transform:translateX(-50%); font-size:9px;
                 color:#6e7a85; white-space:nowrap; }
 
-  /* ===== ПАНЕЛИ ===== */
-  section { animation:fadeIn .5s ease both; margin-top:26px; background:#11161c; border:1px solid #232c35; border-radius:12px; overflow:hidden; }
-  .panel-head { padding:14px 20px; background:#161d24; border-bottom:1px solid #232c35;
-                font-size:17px; font-weight:600; color:#e6edf3; display:flex; align-items:center; gap:10px; }
-  .panel-head::before { content:''; width:4px; height:18px; background:#5cff8a; border-radius:2px; }
-  .panel-body { padding:20px; }
-  .panel-body p { color:#8b949e; line-height:1.7; font-size:14px; margin-bottom:10px; }
-
-  .quote { border-left:3px solid #e6c46b; background:#171a14; padding:14px 18px; border-radius:0 8px 8px 0;
-           color:#c9d1d9; font-style:italic; margin-top:12px; font-size:14px; }
-
-  table { width:100%; border-collapse:collapse; }
-  td, th { text-align:left; padding:10px 14px; border-bottom:1px solid #1c242c; font-size:14px; }
-  th { color:#6e7a85; font-weight:600; width:200px; }
-  td { color:#c9d1d9; }
-
-  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
-  .btn { display:inline-block; padding:10px 22px; border-radius:8px; text-decoration:none; font-weight:600;
-         font-size:14px; border:1px solid #2a333d; color:#c9d1d9; background:#161d24; transition:all .2s; }
-  .btn:hover { transform:translateY(-2px); border-color:#5cff8a; }
-  .btn.discord { background:#5865F2; border-color:#5865F2; color:#fff; }
-  .btn.github { background:#24292f; }
+  /* ===== КОД ===== */
+  .codewrap { position:relative; }
+  .codeblock { background:#0a0f0d; border:1px solid #2a4a36; border-radius:10px; padding:20px;
+               font-family:Consolas,monospace; font-size:12.5px; line-height:1.55; color:#9fe8b8;
+               white-space:pre-wrap; overflow-x:auto; max-height:520px; overflow-y:auto; }
+  .copy-btn { position:absolute; top:12px; right:12px; background:#16241a; color:#5cff8a;
+              border:1px solid #2a4a36; border-radius:8px; padding:6px 14px; font-size:12px;
+              font-family:Consolas,monospace; cursor:pointer; transition:all .2s; }
+  .copy-btn:hover { background:#1d3323; }
 
   /* ===== ТЕРМИНАЛ ===== */
-  .terminal { background:#0a0f0d; border:1px solid #2a4a36; border-radius:10px; overflow:hidden; }
+  .terminal { background:#0a0f0d; border:1px solid #2a4a36; border-radius:10px; overflow:hidden; position:relative; }
+  .terminal::after { content:''; position:absolute; left:0; right:0; height:60px; top:-60px;
+                     background:linear-gradient(180deg,transparent,#5cff8a08,transparent);
+                     animation:scan 6s linear infinite; pointer-events:none; }
+  @keyframes scan { to { top:100%; } }
   .terminal .bar { background:#101a14; padding:10px 16px; display:flex; gap:8px; align-items:center;
                    border-bottom:1px solid #1d2b22; }
   .terminal .dot { width:12px; height:12px; border-radius:50%; }
@@ -78,84 +129,88 @@
   .terminal pre .err { color:#ff7b72; }
   .terminal pre .gold { color:#e6c46b; }
 
-  @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+  table { width:100%; border-collapse:collapse; }
+  td, th { text-align:left; padding:11px 14px; border-bottom:1px solid #1c242c; font-size:14px; }
+  th { color:#6e7a85; font-weight:600; width:200px; }
+  td { color:#c9d1d9; }
 
-  .codeblock { background:#0a0f0d; border:1px solid #2a4a36; border-radius:10px; padding:18px;
-               font-family:Consolas,monospace; font-size:12.5px; line-height:1.55; color:#9fe8b8;
-               white-space:pre-wrap; overflow-x:auto; }
-  footer { text-align:center; color:#3d4750; padding:34px 0 0; font-size:12px; }
+  footer { text-align:center; color:#3d4750; padding:36px 0; font-size:12px; }
+
+  /* ===== REVEAL (прогрессивное улучшение: без JS всё видно) ===== */
+  html.js .reveal { opacity:0; transform:translateY(26px); transition:opacity .6s, transform .6s; }
+  html.js .reveal.in { opacity:1; transform:none; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="particles" id="particles"></div>
+<div class="bg-glow"></div>
 
-  <!-- ===== КАРТОЧКА ИГРОКА ===== -->
-  <div class="player">
-    <div class="avatar">
-      <svg width="70" height="70" viewBox="-60 -70 120 150">
+<div class="wrap content">
+
+  <header>
+    <div class="shield-wrap">
+      <div class="orbit"><span class="sat"></span></div>
+      <div class="orbit reverse"><span class="sat"></span></div>
+      <svg class="shield-main" viewBox="-60 -70 120 150">
         <path d="M0,-56 L48,-38 L48,8 C48,40 26,58 0,70 C-26,58 -48,40 -48,8 L-48,-38 Z"
-              fill="none" stroke="#5cff8a" stroke-width="5"/>
+              fill="none" stroke="#5cff8a" stroke-width="4"/>
         <text x="0" y="16" text-anchor="middle" font-size="36" fill="#5cff8a" font-family="Consolas">✓</text>
       </svg>
     </div>
-    <div class="pinfo">
-      <div class="pname">EDS</div>
-      <div class="ptitle">Aspiring Malware Analyst · Security Enthusiast</div>
-      <span class="plevel">LEVEL 01 · ROOKIE</span>
-      <div class="xp"><div></div></div>
-      <div class="xp-label">XP TO NEXT LEVEL: LEARNING STATIC &amp; DYNAMIC ANALYSIS</div>
+    <h1>EDS</h1>
+    <div class="roles"><span id="typed">malware analyst_</span><span class="cursor">▊</span></div>
+    <p class="sub">Aspiring Malware Analyst &amp; Security Enthusiast · Just starting</p>
+
+    <div class="player-chips">
+      <span class="chip level">LEVEL 01</span>
+      <span class="chip">ROOKIE</span>
+      <span class="chip">C / C++ / Python</span>
+      <span class="chip">GOAL: KASPERSKY LAB</span>
+    </div>
+
+    <div class="cta">
+      <a class="btn github" href="https://github.com/deep-shield">GitHub</a>
+      <a class="btn discord" href="https://discord.com/users/1535582924085272658">Discord</a>
+    </div>
+  </header>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>MALWARE ANALYSIS</span><span>REVERSE ENGINEERING</span><span>C / C++</span><span>PYTHON</span>
+      <span>STATIC ANALYSIS</span><span>DYNAMIC ANALYSIS</span><span>YARA RULES</span><span>AI / ML</span>
+      <span>MALWARE ANALYSIS</span><span>REVERSE ENGINEERING</span><span>C / C++</span><span>PYTHON</span>
+      <span>STATIC ANALYSIS</span><span>DYNAMIC ANALYSIS</span><span>YARA RULES</span><span>AI / ML</span>
     </div>
   </div>
 
-  <!-- ===== СТАТИСТИКА ===== -->
-  <div class="stats">
-    <div class="stat"><div class="v">01</div><div class="k">Level</div></div>
-    <div class="stat"><div class="v">ROOKIE</div><div class="k">Rank</div></div>
-    <div class="stat"><div class="v">C/C++</div><div class="k">Main Stack</div></div>
-    <div class="stat"><div class="v">KASPERSKY</div><div class="k">Career Goal</div></div>
-  </div>
-
-  <!-- ===== ДОСТИЖЕНИЯ ===== -->
-  <div class="ach">
-    <div class="badge">🎖<span class="tip">First Commit</span></div>
-    <div class="badge">🛡<span class="tip">Hello, Shield</span></div>
-    <div class="badge">⚔<span class="tip">First Analysis</span></div>
-    <div class="badge">📜<span class="tip">Dr. Solomon Fan</span></div>
-    <div class="badge locked">🏆<span class="tip">Kaspersky?</span></div>
-    <div class="badge locked">💎<span class="tip">Legend</span></div>
-  </div>
-
-  <!-- ===== О СЕБЕ ===== -->
-  <section>
-    <div class="panel-head">Information</div>
-    <div class="panel-body">
+  <section class="reveal">
+    <h2>About Me</h2>
+    <div class="panel">
       <p>I'm a <b>malware analysis enthusiast</b>, just starting my journey. I study static and dynamic
          analysis, reverse engineering, vulnerability research and system protection — from the very beginning.</p>
       <p>I like understanding the layer below the one I'm working on: the structure of an executable,
          how a program talks to the system. Right now: C/C++, Python, and local AI assistants on Ollama.</p>
       <div class="quote">“Open to: Junior Malware Analysis roles · Internships · Reverse Engineering · Open-source collaboration”</div>
-      <div class="cta">
-        <a class="btn github" href="https://github.com/deep-shield">GitHub</a>
-        <a class="btn discord" href="https://discord.com/users/1535582924085272658">Discord</a>
-      </div>
     </div>
   </section>
 
-  <!-- ===== ПОЧЁТ ===== -->
-  <section>
-    <div class="panel-head">In Honor</div>
-    <div class="panel-body">
-      <div class="quote">“Respect to <b>Dr. Alan Solomon</b> — the pioneer who taught the world to dissect
-        computer viruses at the code level. Creator of Dr. Solomon's Anti-Virus Toolkit. We stand on his shoulders.”</div>
+  <section class="reveal">
+    <h2>Achievements</h2>
+    <div class="ach">
+      <div class="badge">🎖<span class="tip">First Commit</span></div>
+      <div class="badge">🛡<span class="tip">Hello, Shield</span></div>
+      <div class="badge">⚔<span class="tip">First Analysis</span></div>
+      <div class="badge">📜<span class="tip">Dr. Solomon Fan</span></div>
+      <div class="badge locked">🏆<span class="tip">Kaspersky?</span></div>
+      <div class="badge locked">💎<span class="tip">Legend</span></div>
     </div>
   </section>
 
-  <!-- ===== ТЕРМИНАЛ ===== -->
-  <section>
-    <div class="panel-head">C++ Prototype</div>
-    <div class="panel-body">
-      <p><b>analyze.cpp</b> — PE static analysis: sections, entropy, packer heuristic. Compiles with <code>g++ -std=c++17</code>.</p>
-      <pre class="codeblock">// analyze.cpp — просто смотрим на exe как на документ.
+  <section class="reveal">
+    <h2>C++ Prototype</h2>
+    <div class="codewrap">
+      <button class="copy-btn" id="copyBtn">-copy</button>
+      <pre class="codeblock" id="codeBlock">// analyze.cpp — просто смотрим на exe как на документ.
 // Секции, энтропия, пакеры. Для самообучения, ничего боевого.
 // Посвящается Dr. Alan Solomon — он первым показал, как вирусы вскрывают по коду.
 //
@@ -238,17 +293,16 @@ int main(int argc, char** argv) {
     </div>
   </section>
 
-  <section>
-    <div class="panel-head">Live Prototype</div>
-    <div class="panel-body">
-      <div class="terminal">
-        <div class="bar">
-          <span class="dot" style="background:#ff5f57"></span>
-          <span class="dot" style="background:#febc2e"></span>
-          <span class="dot" style="background:#28c840"></span>
-          <span class="title">root@eds:~/analysis</span>
-        </div>
-        <pre><span class="gold">=== In honor of Dr. Alan Solomon — father of modern antivirus ===</span>
+  <section class="reveal">
+    <h2>Live Prototype</h2>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="title">root@eds:~/analysis</span>
+      </div>
+      <pre><span class="gold">=== In honor of Dr. Alan Solomon — father of modern antivirus ===</span>
 <span class="dim">[*] session: static analysis of trojan_sample.exe (2.4 MB)</span>
 <span class="dim">$ ./analyze sample.bin</span>
 <span class="dim">[*] PE header parsed · 14 sections · entry 0x1A2B</span>
@@ -261,24 +315,29 @@ int main(int argc, char** argv) {
 [+] behavior: process injection into explorer.exe
 [+] YARA rules matched: <b>3 rules</b>
 [+] signature match: <b>GENERIC.Trojan.4471</b>
-<span class="dim">&gt; decompiling main()…</span> ▊</pre>
-      </div>
+<span class="dim">&gt; decompiling main()…</span> <span class="cursor">▊</span></pre>
     </div>
   </section>
 
-  <!-- ===== ЦЕЛЬ ===== -->
-  <section>
-    <div class="panel-head">Career Goal</div>
-    <div class="panel-body">
+  <section class="reveal">
+    <h2>In Honor</h2>
+    <div class="panel">
+      <div class="quote">“Respect to <b>Dr. Alan Solomon</b> — the pioneer who taught the world to dissect
+        computer viruses at the code level. Creator of Dr. Solomon's Anti-Virus Toolkit. We stand on his shoulders.”</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Career Goal</h2>
+    <div class="panel">
       <p><b style="color:#e6c46b">Kaspersky Lab</b> — my goal is to join a professional malware analysis and
          threat research team, grow as a reverse engineer and help protect users worldwide.</p>
     </div>
   </section>
 
-  <!-- ===== СТЕК ===== -->
-  <section>
-    <div class="panel-head">Tech Stack</div>
-    <div class="panel-body">
+  <section class="reveal">
+    <h2>Tech Stack</h2>
+    <div class="panel">
       <table>
         <tr><th>Languages</th><td>C, C++, Python</td></tr>
         <tr><th>Analysis</th><td>Static · Dynamic · Reverse engineering</td></tr>
@@ -288,17 +347,69 @@ int main(int argc, char** argv) {
     </div>
   </section>
 
-  <!-- ===== НАПАРНИК ===== -->
-  <section>
-    <div class="panel-head">Party Member</div>
-    <div class="panel-body">
+  <section class="reveal">
+    <h2>Party Member</h2>
+    <div class="panel">
       <p>Teammate in joint projects: <a href="https://github.com/trunixk-ai" style="color:#5cff8a">@trunixk-ai</a> — Full-Stack, AI/ML, Developer Tools.</p>
     </div>
   </section>
 
-  <footer>EDS · aspiring malware analyst · security enthusiast · player profile</footer>
+  <footer>EDS · aspiring malware analyst · security enthusiast</footer>
 </div>
 
+<script>
+(function(){
+  // Progressive enhancement: без JS всё остаётся видимым
+  document.documentElement.classList.add('js');
 
+  // Появление секций при скролле + страховка от зависания
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  }, 2500);
+
+  // Печатающиеся роли (статичный текст остаётся, если JS нет)
+  var roles = ['malware analyst_', 'reverse engineer_', 'security researcher_', 'C/C++ developer_'];
+  var el = document.getElementById('typed');
+  var r = 0, i = 0, del = false;
+  (function tick(){
+    var word = roles[r];
+    el.textContent = word.slice(0, i);
+    var wait = del ? 30 : 70;
+    if (!del && i === word.length){ del = true; wait = 1600; }
+    else if (del && i === 0){ del = false; r = (r+1)%roles.length; wait = 400; }
+    else i += del ? -1 : 1;
+    setTimeout(tick, wait);
+  })();
+
+  // Частицы на фоне (CSS-анимации, позиции задаёт JS один раз)
+  var box = document.getElementById('particles');
+  for (var p = 0; p < 14; p++){
+    var d = document.createElement('div');
+    d.className = 'particle';
+    d.style.left = (Math.random()*100) + '%';
+    d.style.animationDuration = (9 + Math.random()*12) + 's';
+    d.style.animationDelay = (-Math.random()*20) + 's';
+    box.appendChild(d);
+  }
+
+  // Копирование кода
+  var btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', function(){
+    var text = document.getElementById('codeBlock').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent = 'copied!';
+        setTimeout(function(){ btn.textContent = '-copy'; }, 1600);
+      }).catch(function(){ btn.textContent = 'error'; });
+    }
+  });
+})();
+</script>
 </body>
 </html>

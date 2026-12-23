@@ -57,10 +57,63 @@
   td { color:#c9d1d9; }
 
   footer { text-align:center; color:#484f58; padding:40px 0; font-size:13px; }
+
+  /* ===== ANIME INTRO -> COMBAT MODE ===== */
+  #intro { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
+           align-items:center; justify-content:center; gap:18px;
+           background:linear-gradient(135deg,#FFE3EC,#F3E5FF,#D1F4E0); background-size:300% 300%;
+           animation:animeBg 6s ease infinite; }
+  @keyframes animeBg { 0%{background-position:0% 0%} 50%{background-position:100% 100%} 100%{background-position:0% 0%} }
+  #intro .cat { font-size:120px; animation:hop 1.6s ease-in-out infinite; }
+  @keyframes hop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  #intro h2 { color:#E85D8F; font-size:42px; }
+  #intro p { font-family:Consolas,monospace; color:#B76E79; font-size:18px; }
+  #intro .spark { position:absolute; color:#fff; font-size:28px; animation:twinkle 1.2s infinite; }
+  @keyframes twinkle { 0%,100%{opacity:.2; transform:scale(.7)} 50%{opacity:1; transform:scale(1.2)} }
+  #intro.glitch { animation:glitchOut .6s steps(2) forwards; }
+  @keyframes glitchOut {
+    0%{filter:none; transform:translate(0)}
+    20%{filter:invert(1) hue-rotate(90deg); transform:translate(-8px,4px)}
+    40%{filter:hue-rotate(180deg); transform:translate(8px,-4px)}
+    60%{filter:invert(1); transform:translate(-4px,-4px)}
+    100%{opacity:0; transform:scale(1.1); visibility:hidden}
+  }
+
+  /* ===== HACKER TERMINAL ===== */
+  .terminal { background:#0a0f0d; border:1px solid #5cff8a44; border-radius:12px; overflow:hidden;
+              opacity:0; transform:translateY(24px); transition:all .6s; }
+  .terminal.in { opacity:1; transform:none; }
+  .terminal .bar { background:#101a14; padding:10px 16px; display:flex; gap:8px; align-items:center;
+                   border-bottom:1px solid #1d2b22; }
+  .terminal .dot { width:12px; height:12px; border-radius:50%; }
+  .terminal .title { margin-left:10px; font-family:Consolas,monospace; color:#5cff8a; font-size:13px; }
+  .terminal pre { padding:18px; font-family:Consolas,monospace; font-size:14px; line-height:1.7;
+                  color:#9fe8b8; min-height:190px; white-space:pre-wrap; }
+  .terminal pre .dim { color:#4a7a5c; }
+  .terminal pre .warn { color:#e6c46b; }
+  .terminal pre .err { color:#ff7b72; }
+  .chips { display:flex; gap:10px; flex-wrap:wrap; padding:0 18px 18px; }
+  .chip { font-family:Consolas,monospace; font-size:12px; padding:4px 14px; border-radius:20px;
+          border:1px solid #30363d; color:#8b949e; transition:all .3s; }
+  .chip.active { color:#0d1117; background:#5cff8a; border-color:#5cff8a; box-shadow:0 0 14px #5cff8a66; }
+  .chip.active.warn { background:#e6c46b; border-color:#e6c46b; box-shadow:0 0 14px #e6c46b66; }
+  .chip.active.err { background:#ff7b72; border-color:#ff7b72; box-shadow:0 0 14px #ff7b7266; }
 </style>
 </head>
 <body>
 <canvas id="matrix"></canvas>
+
+<!-- ===== ANIME INTRO: 5 секунд -> боевой режим ===== -->
+<div id="intro">
+  <span class="spark" style="top:12%;left:15%">✦</span>
+  <span class="spark" style="top:20%;right:18%;animation-delay:.4s">✦</span>
+  <span class="spark" style="bottom:18%;left:22%;animation-delay:.8s">✦</span>
+  <span class="spark" style="bottom:12%;right:14%;animation-delay:.2s">✦</span>
+  <div class="cat">🐱</div>
+  <h2>nya~ welcome!</h2>
+  <p>anime mode activating…</p>
+  <p>transition to combat mode in 5s<span class="cursor">▊</span></p>
+</div>
 
 <div class="wrap">
   <header>
@@ -86,6 +139,25 @@
       <div class="card"><h3>Secure Development</h3><p>I build my own tools and products — from local AI assistants to custom browsers.</p><span class="tag">Open source</span></div>
     </div>
     <div class="quote">“Open to collaboration: malware analysis · reverse engineering · developer tools · AI projects.”</div>
+  </section>
+
+  <section>
+    <h2>Live Prototype</h2>
+    <div class="terminal" id="term">
+      <div class="bar">
+        <span class="dot" style="background:#ff5f57"></span>
+        <span class="dot" style="background:#febc2e"></span>
+        <span class="dot" style="background:#28c840"></span>
+        <span class="title">root@deep-shield:~/analysis — live session</span>
+      </div>
+      <pre id="termOut"></pre>
+      <div class="chips" id="chips">
+        <span class="chip" data-k="scan">SCAN</span>
+        <span class="chip" data-k="parse">PARSE PE</span>
+        <span class="chip" data-k="heur">HEURISTIC</span>
+        <span class="chip" data-k="sign">SIGNATURE</span>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -153,10 +225,50 @@
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.15});
-  document.querySelectorAll('.card, .goal').forEach((card,idx) => {
+  document.querySelectorAll('.card, .goal, .terminal').forEach((card,idx) => {
     card.style.transitionDelay = (idx%3)*90 + 'ms';
     io.observe(card);
   });
+
+  // ===== ANIME -> COMBAT: 5 секунд, затем глитч =====
+  setTimeout(() => {
+    const intro = document.getElementById('intro');
+    intro.classList.add('glitch');
+    setTimeout(() => intro.remove(), 650);
+  }, 5000);
+
+  // ===== LIVE TERMINAL: rotating analysis session =====
+  const lines = [
+    ['<span class="dim">$ ./analyze sample.bin</span>', ''],
+    ['<span class="dim">[*]</span> loading sample: <b>trojan_sample.exe</b>', ''],
+    ['<span class="dim">[*]</span> PE header parsed · 14 sections · entry 0x1A2B', ''],
+    ['<span class="dim">[+]</span> imports resolved: <b>12 functions</b>', ''],
+    ['<span class="warn">[!]</span> heuristic: <b>packer detected</b> (UPX-like)', 'warn'],
+    ['<span class="dim">[+]</span> unpacking in memory… done', ''],
+    ['<span class="err">[!]</span> persistence: <b>Run key + scheduled task</b>', 'err'],
+    ['<span class="dim">[+]</span> signature match: <b>GENERIC.Trojan.4471</b>', ''],
+    ['<span class="dim">&gt; decompiling main()…</span><span class="cursor">▊</span>', ''],
+  ];
+  const chips = { scan:0, parse:1, heur:2, sign:3 };
+  const termOut = document.getElementById('termOut');
+  const chipEls = document.querySelectorAll('#chips .chip');
+  let li = 0;
+  function setChip(key, cls) {
+    chipEls.forEach(c => c.classList.toggle('active', c.dataset.k === key));
+    chipEls.forEach(c => { if (c.dataset.k === key && cls) c.classList.add(cls); else c.classList.remove('warn','err'); });
+  }
+  function termTick() {
+    const [html, cls] = lines[li];
+    termOut.insertAdjacentHTML('beforeend', html + '\n');
+    if (li === 0) setChip('scan', '');
+    if (li === 2) setChip('parse', '');
+    if (li === 4) setChip('heur', 'warn');
+    if (li === 7) setChip('sign', '');
+    li = (li + 1) % lines.length;
+    if (li === 0) termOut.innerHTML = '';
+    setTimeout(termTick, 1100 + Math.random()*700);
+  }
+  setTimeout(termTick, 5600);
 </script>
 </body>
 </html>

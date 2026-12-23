@@ -43,7 +43,7 @@
                 color:#6e7a85; white-space:nowrap; }
 
   /* ===== ПАНЕЛИ ===== */
-  section { margin-top:26px; background:#11161c; border:1px solid #232c35; border-radius:12px; overflow:hidden; }
+  section { animation:fadeIn .5s ease both; margin-top:26px; background:#11161c; border:1px solid #232c35; border-radius:12px; overflow:hidden; }
   .panel-head { padding:14px 20px; background:#161d24; border-bottom:1px solid #232c35;
                 font-size:17px; font-weight:600; color:#e6edf3; display:flex; align-items:center; gap:10px; }
   .panel-head::before { content:''; width:4px; height:18px; background:#5cff8a; border-radius:2px; }
@@ -78,6 +78,7 @@
   .terminal pre .err { color:#ff7b72; }
   .terminal pre .gold { color:#e6c46b; }
 
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
   footer { text-align:center; color:#3d4750; padding:34px 0 0; font-size:12px; }
 </style>
 </head>
@@ -208,12 +209,6 @@
   <footer>deep-shield · aspiring malware analyst · security enthusiast · player profile</footer>
 </div>
 
-<script>
-  // Лёгкое появление панелей при скролле
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting){ e.target.style.opacity = 1; io.unobserve(e.target); }
-  }), {threshold:.1});
-  document.querySelectorAll('section').forEach(s => { s.style.opacity = 0; s.style.transition = 'opacity .5s'; io.observe(s); });
-</script>
+
 </body>
 </html>

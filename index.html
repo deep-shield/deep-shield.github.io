@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deep-shield — вирусный аналитик</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d1117; color:#e6edf3; font-family:'Segoe UI',Arial,sans-serif; overflow-x:hidden; }
+  #matrix { position:fixed; inset:0; z-index:0; opacity:.25; }
+  .wrap { position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:0 24px; }
+
+  /* ===== HERO ===== */
+  header { text-align:center; padding:90px 0 60px; }
+  .shield { width:110px; height:110px; margin:0 auto 24px; animation:pulse 2.4s infinite; }
+  @keyframes pulse { 0%,100%{filter:drop-shadow(0 0 6px #5cff8a88)} 50%{filter:drop-shadow(0 0 22px #5cff8a)} }
+  h1 { font-size:64px; letter-spacing:2px;
+       background:linear-gradient(90deg,#ff5c5c,#e6c46b,#5cff8a,#ff5c5c);
+       background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+       animation:shift 6s linear infinite; }
+  @keyframes shift { to { background-position:300% 0; } }
+  .roles { font-family:Consolas,monospace; font-size:20px; color:#5cff8a; margin-top:14px; height:28px; }
+  .cursor { animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50%{opacity:0} }
+  .sub { color:#8b949e; margin-top:18px; font-size:17px; }
+  .cta { margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:8px; text-decoration:none; font-weight:600;
+         border:1px solid #30363d; color:#e6edf3; background:#161b22; transition:transform .2s, box-shadow .2s; }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px #0006; }
+  .btn.primary { background:#7a1f1f; border-color:#a33; }
+
+  /* ===== СЕКЦИИ ===== */
+  section { padding:50px 0; }
+  h2 { font-size:30px; margin-bottom:26px; display:flex; align-items:center; gap:12px; }
+  h2::before { content:''; width:26px; height:4px; background:#ff5c5c; border-radius:2px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:14px; padding:22px;
+          opacity:0; transform:translateY(24px); transition:opacity .6s, transform .6s; }
+  .card.in { opacity:1; transform:none; }
+  .card:hover { border-color:#5cff8a55; transform:translateY(-4px); }
+  .card h3 { margin-bottom:8px; font-size:19px; }
+  .card p { color:#8b949e; font-size:14px; line-height:1.6; }
+  .card .tag { display:inline-block; font-size:11px; font-family:Consolas,monospace; color:#5cff8a;
+               border:1px solid #5cff8a44; border-radius:20px; padding:2px 10px; margin-top:12px; }
+  a.card-link { color:inherit; text-decoration:none; }
+
+  .quote { border-left:4px solid #ff5c5c; background:#161b22; padding:18px 22px; border-radius:0 12px 12px 0;
+           color:#c9d1d9; font-style:italic; margin-top:26px; }
+
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  td, th { text-align:left; padding:12px 16px; border-bottom:1px solid #21262d; font-size:15px; }
+  th { color:#8b949e; font-weight:600; width:220px; }
+  td { color:#c9d1d9; }
+
+  footer { text-align:center; color:#484f58; padding:40px 0; font-size:13px; }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="wrap">
+  <header>
+    <svg class="shield" viewBox="-60 -70 120 150">
+      <path d="M0,-56 L48,-38 L48,8 C48,40 26,58 0,70 C-26,58 -48,40 -48,8 L-48,-38 Z"
+            fill="none" stroke="#5cff8a" stroke-width="4"/>
+      <text x="0" y="16" text-anchor="middle" font-size="36" fill="#5cff8a" font-family="Consolas">✓</text>
+    </svg>
+    <h1>deep-shield</h1>
+    <div class="roles"><span id="typed"></span><span class="cursor">▊</span></div>
+    <p class="sub">Независимый эксперт в области вирусного анализа · 4 года в отрасли</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/deep-shield">GitHub</a>
+      <a class="btn" href="https://github.com/deep-shield/kodik/releases">Кодик v2.0</a>
+      <a class="btn" href="mailto:deep-shield@users.noreply.github.com">Email</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>О себе</h2>
+    <div class="cards">
+      <div class="card"><h3>🔍 Вирусный анализ</h3><p>Статический и динамический анализ вредоносного ПО, поведение семплов, разведка угроз.</p><span class="tag">4 года в отрасли</span></div>
+      <div class="card"><h3>⚙️ Реверс-инжиниринг</h3><p>Разбор исполняемых файлов, поиск уязвимостей, защита систем.</p><span class="tag">C / C++ / Python</span></div>
+      <div class="card"><h3>🤖 Собственные продукты</h3><p>Игры-обучалки с локальным ИИ, браузеры, ассистенты на Ollama — всё выпускается в свет.</p><span class="tag">GitHub Releases</span></div>
+    </div>
+    <div class="quote">«Открыт к сотрудничеству: анализ вредоносного ПО · реверс-инжиниринг · developer tools · ИИ-проекты.»</div>
+  </section>
+
+  <section>
+    <h2>Проекты</h2>
+    <div class="cards">
+      <a class="card-link" href="https://github.com/deep-shield/kodik/releases"><div class="card">
+        <h3>🎮 Кодик v2.0</h3><p>Игра-обучалка C++ с ИИ-учителем Милой. Агент-режим, PRO-подписка, умная модель, 296 МБ с компилятором.</p><span class="tag">github.com/deep-shield/kodik</span></div></a>
+      <div class="card"><h3>🌐 Кварк</h3><p>Собственный браузер на PyQt6/Chromium: вкладки, приватный режим, блокировщик ~45 трекеров.</p><span class="tag">Python · Qt</span></div>
+      <div class="card"><h3>🛠️ Steam Helper</h3><p>Локальный каталог Steam с ИИ-помощником на Ollama. Локально, без утечек данных.</p><span class="tag">private</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Напарник</h2>
+    <div class="cards">
+      <a class="card-link" href="https://github.com/trunixk-ai"><div class="card">
+        <h3>trunixk-ai</h3><p>Мой напарник: Full-Stack, AI/ML, Developer Tools. Соавтор совместных ИИ-инструментов. Смотри его профиль — там свой портфолио.</p><span class="tag">github.com/trunixk-ai</span></div></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Технологический стек</h2>
+    <table>
+      <tr><th>Языки</th><td>C, C++, Python</td></tr>
+      <tr><th>Анализ</th><td>Статический · Динамический · Реверс-инжиниринг</td></tr>
+      <tr><th>Разработка</th><td>Git, GitHub, Tkinter, PyQt6, MinGW</td></tr>
+      <tr><th>ИИ</th><td>Ollama, локальные модели (qwen2.5), промпт-инжиниринг</td></tr>
+    </table>
+  </section>
+
+  <footer>deep-shield · вирусный аналитик · независимый эксперт · Made with ⚔️ and ☕</footer>
+</div>
+
+<script>
+  // Матричный дождь
+  const c = document.getElementById('matrix'), ctx = c.getContext('2d');
+  let cols, drops;
+  function resize(){ c.width = innerWidth; c.height = innerHeight;
+    cols = Math.floor(c.width/20); drops = Array(cols).fill(1); }
+  resize(); addEventListener('resize', resize);
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(13,17,23,0.12)'; ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = '#5cff8a'; ctx.font = '16px Consolas';
+    for (let i=0;i<cols;i++){
+      const ch = String.fromCharCode(0x30A0 + Math.random()*90);
+      ctx.fillText(ch, i*20, drops[i]*20);
+      if (drops[i]*20 > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 60);
+
+  // Печатающаяся строка ролей
+  const roles = ['вирусный аналитик_', 'независимый эксперт_', 'C/C++ разработчик_', 'ИИ-энтузиаст_'];
+  const el = document.getElementById('typed');
+  let r=0, i=0, del=false;
+  (function tick(){
+    const word = roles[r];
+    el.textContent = word.slice(0, i);
+    let wait = del ? 30 : 70;
+    if (!del && i === word.length){ del = true; wait = 1600; }
+    else if (del && i === 0){ del = false; r = (r+1)%roles.length; wait = 400; }
+    else i += del ? -1 : 1;
+    setTimeout(tick, wait);
+  })();
+
+  // Появление карточек при скролле
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.15});
+  document.querySelectorAll('.card').forEach((card,idx) => {
+    card.style.transitionDelay = (idx%3)*90 + 'ms';
+    io.observe(card);
+  });
+</script>
+</body>
+</html>

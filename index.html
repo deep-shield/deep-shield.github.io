@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>deep-shield — вирусный аналитик</title>
+<title>deep-shield — Malware Analyst</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:#0d1117; color:#e6edf3; font-family:'Segoe UI',Arial,sans-serif; overflow-x:hidden; }
-  #matrix { position:fixed; inset:0; z-index:0; opacity:.25; }
+  #matrix { position:fixed; inset:0; z-index:0; opacity:.15; }
   .wrap { position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:0 24px; }
 
-  /* ===== HERO ===== */
   header { text-align:center; padding:90px 0 60px; }
   .shield { width:110px; height:110px; margin:0 auto 24px; animation:pulse 2.4s infinite; }
   @keyframes pulse { 0%,100%{filter:drop-shadow(0 0 6px #5cff8a88)} 50%{filter:drop-shadow(0 0 22px #5cff8a)} }
   h1 { font-size:64px; letter-spacing:2px;
-       background:linear-gradient(90deg,#ff5c5c,#e6c46b,#5cff8a,#ff5c5c);
+       background:linear-gradient(90deg,#ffffff,#5cff8a,#e6c46b,#ffffff);
        background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
        animation:shift 6s linear infinite; }
   @keyframes shift { to { background-position:300% 0; } }
@@ -29,7 +28,6 @@
   .btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px #0006; }
   .btn.primary { background:#7a1f1f; border-color:#a33; }
 
-  /* ===== СЕКЦИИ ===== */
   section { padding:50px 0; }
   h2 { font-size:30px; margin-bottom:26px; display:flex; align-items:center; gap:12px; }
   h2::before { content:''; width:26px; height:4px; background:#ff5c5c; border-radius:2px; }
@@ -46,6 +44,12 @@
 
   .quote { border-left:4px solid #ff5c5c; background:#161b22; padding:18px 22px; border-radius:0 12px 12px 0;
            color:#c9d1d9; font-style:italic; margin-top:26px; }
+
+  .goal { background:linear-gradient(135deg,#1a1207,#161b22); border:1px solid #e6c46b44; border-radius:14px;
+          padding:30px; text-align:center; opacity:0; transform:translateY(24px); transition:all .6s; }
+  .goal.in { opacity:1; transform:none; }
+  .goal h3 { color:#e6c46b; font-size:24px; margin-bottom:10px; }
+  .goal p { color:#c9d1d9; font-size:16px; line-height:1.6; }
 
   table { width:100%; border-collapse:collapse; margin-top:10px; }
   td, th { text-align:left; padding:12px 16px; border-bottom:1px solid #21262d; font-size:15px; }
@@ -67,64 +71,61 @@
     </svg>
     <h1>deep-shield</h1>
     <div class="roles"><span id="typed"></span><span class="cursor">▊</span></div>
-    <p class="sub">Независимый эксперт в области вирусного анализа · 4 года в отрасли</p>
+    <p class="sub">Independent Malware Analyst &amp; Security Expert · 4+ years in the field</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/deep-shield">GitHub</a>
-      <a class="btn" href="https://github.com/deep-shield/kodik/releases">Кодик v2.0</a>
       <a class="btn" href="mailto:deep-shield@users.noreply.github.com">Email</a>
     </div>
   </header>
 
   <section>
-    <h2>О себе</h2>
+    <h2>About Me</h2>
     <div class="cards">
-      <div class="card"><h3>🔍 Вирусный анализ</h3><p>Статический и динамический анализ вредоносного ПО, поведение семплов, разведка угроз.</p><span class="tag">4 года в отрасли</span></div>
-      <div class="card"><h3>⚙️ Реверс-инжиниринг</h3><p>Разбор исполняемых файлов, поиск уязвимостей, защита систем.</p><span class="tag">C / C++ / Python</span></div>
-      <div class="card"><h3>🤖 Собственные продукты</h3><p>Игры-обучалки с локальным ИИ, браузеры, ассистенты на Ollama — всё выпускается в свет.</p><span class="tag">GitHub Releases</span></div>
+      <div class="card"><h3>Malware Analysis</h3><p>Static and dynamic analysis of malicious software, sample behavior, threat intelligence.</p><span class="tag">4+ years in the field</span></div>
+      <div class="card"><h3>Reverse Engineering</h3><p>Executable analysis, vulnerability research, system protection.</p><span class="tag">C / C++ / Python</span></div>
+      <div class="card"><h3>Secure Development</h3><p>I build my own tools and products — from local AI assistants to custom browsers.</p><span class="tag">Open source</span></div>
     </div>
-    <div class="quote">«Открыт к сотрудничеству: анализ вредоносного ПО · реверс-инжиниринг · developer tools · ИИ-проекты.»</div>
+    <div class="quote">“Open to collaboration: malware analysis · reverse engineering · developer tools · AI projects.”</div>
   </section>
 
   <section>
-    <h2>Проекты</h2>
-    <div class="cards">
-      <a class="card-link" href="https://github.com/deep-shield/kodik/releases"><div class="card">
-        <h3>🎮 Кодик v2.0</h3><p>Игра-обучалка C++ с ИИ-учителем Милой. Агент-режим, PRO-подписка, умная модель, 296 МБ с компилятором.</p><span class="tag">github.com/deep-shield/kodik</span></div></a>
-      <div class="card"><h3>🌐 Кварк</h3><p>Собственный браузер на PyQt6/Chromium: вкладки, приватный режим, блокировщик ~45 трекеров.</p><span class="tag">Python · Qt</span></div>
-      <div class="card"><h3>🛠️ Steam Helper</h3><p>Локальный каталог Steam с ИИ-помощником на Ollama. Локально, без утечек данных.</p><span class="tag">private</span></div>
+    <h2>Career Goal</h2>
+    <div class="goal" id="goal">
+      <h3>Kaspersky Lab</h3>
+      <p>My goal is to join Kaspersky Lab — to contribute to a professional malware analysis and threat research team, grow as a reverse engineer and help protect users worldwide.</p>
     </div>
   </section>
 
   <section>
-    <h2>Напарник</h2>
-    <div class="cards">
-      <a class="card-link" href="https://github.com/trunixk-ai"><div class="card">
-        <h3>trunixk-ai</h3><p>Мой напарник: Full-Stack, AI/ML, Developer Tools. Соавтор совместных ИИ-инструментов. Смотри его профиль — там свой портфолио.</p><span class="tag">github.com/trunixk-ai</span></div></a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Технологический стек</h2>
+    <h2>Technical Stack</h2>
     <table>
-      <tr><th>Языки</th><td>C, C++, Python</td></tr>
-      <tr><th>Анализ</th><td>Статический · Динамический · Реверс-инжиниринг</td></tr>
-      <tr><th>Разработка</th><td>Git, GitHub, Tkinter, PyQt6, MinGW</td></tr>
-      <tr><th>ИИ</th><td>Ollama, локальные модели (qwen2.5), промпт-инжиниринг</td></tr>
+      <tr><th>Languages</th><td>C, C++, Python</td></tr>
+      <tr><th>Analysis</th><td>Static · Dynamic · Reverse engineering</td></tr>
+      <tr><th>Development</th><td>Git, GitHub, MinGW, Tkinter, PyQt6</td></tr>
+      <tr><th>AI &amp; tooling</th><td>Ollama, local models (qwen2.5), prompt engineering</td></tr>
     </table>
   </section>
 
-  <footer>deep-shield · вирусный аналитик · независимый эксперт · Made with ⚔️ and ☕</footer>
+  <section>
+    <h2>Collaboration</h2>
+    <div class="cards">
+      <a class="card-link" href="https://github.com/trunixk-ai"><div class="card">
+        <h3>trunixk-ai</h3><p>My partner in joint projects: Full-Stack, AI/ML, Developer Tools.</p><span class="tag">github.com/trunixk-ai</span></div></a>
+    </div>
+  </section>
+
+  <footer>deep-shield · malware analyst · independent security expert</footer>
 </div>
 
 <script>
-  // Матричный дождь
+  // Matrix rain (subtle)
   const c = document.getElementById('matrix'), ctx = c.getContext('2d');
   let cols, drops;
   function resize(){ c.width = innerWidth; c.height = innerHeight;
     cols = Math.floor(c.width/20); drops = Array(cols).fill(1); }
   resize(); addEventListener('resize', resize);
   setInterval(() => {
-    ctx.fillStyle = 'rgba(13,17,23,0.12)'; ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = 'rgba(13,17,23,0.14)'; ctx.fillRect(0,0,c.width,c.height);
     ctx.fillStyle = '#5cff8a'; ctx.font = '16px Consolas';
     for (let i=0;i<cols;i++){
       const ch = String.fromCharCode(0x30A0 + Math.random()*90);
@@ -132,10 +133,10 @@
       if (drops[i]*20 > c.height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
-  }, 60);
+  }, 70);
 
-  // Печатающаяся строка ролей
-  const roles = ['вирусный аналитик_', 'независимый эксперт_', 'C/C++ разработчик_', 'ИИ-энтузиаст_'];
+  // Typing roles
+  const roles = ['malware analyst_', 'reverse engineer_', 'security researcher_', 'C/C++ developer_'];
   const el = document.getElementById('typed');
   let r=0, i=0, del=false;
   (function tick(){
@@ -148,11 +149,11 @@
     setTimeout(tick, wait);
   })();
 
-  // Появление карточек при скролле
+  // Scroll reveal
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
   }), {threshold:.15});
-  document.querySelectorAll('.card').forEach((card,idx) => {
+  document.querySelectorAll('.card, .goal').forEach((card,idx) => {
     card.style.transitionDelay = (idx%3)*90 + 'ms';
     io.observe(card);
   });

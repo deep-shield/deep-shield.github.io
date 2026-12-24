@@ -139,31 +139,37 @@
   /* ===== REVEAL (прогрессивное улучшение: без JS всё видно) ===== */
   html.js .reveal { opacity:0; transform:translateY(26px); transition:opacity .6s, transform .6s; }
   html.js .reveal.in { opacity:1; transform:none; }
-  /* ===== ANIME INTRO (5с, авто-скрытие без JS) + частицы кода ===== */
-  #intro { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
-           align-items:center; justify-content:center; gap:14px;
-           background:linear-gradient(135deg,#FFE3EC,#F3E5FF,#D1F4E0); background-size:300% 300%;
-           animation:introBg 6s ease infinite, introOut .6s 5s forwards; }
-  @keyframes introBg { 0%{background-position:0% 0%} 50%{background-position:100% 100%} 100%{background-position:0% 0%} }
-  @keyframes introOut { to { opacity:0; visibility:hidden; transform:scale(1.08); } }
-  #intro .intro-photo { width:150px; height:150px; object-fit:cover; border-radius:20px;
-                        border:4px solid #fff; box-shadow:0 8px 30px #0003;
-                        animation:hop 1.6s ease-in-out infinite; }
-  @keyframes hop { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
-  #intro h2 { color:#E85D8F; font-size:40px; }
-  #intro p { font-family:Consolas,monospace; color:#B76E79; font-size:17px; }
   .code-particle { position:fixed; bottom:-60px; z-index:0; font-family:Consolas,monospace;
                    font-size:13px; color:#5cff8a; opacity:.14; pointer-events:none;
                    white-space:nowrap; animation:codeFloat linear infinite; }
   @keyframes codeFloat { to { transform:translateY(-115vh); } }
+  /* ===== CHAOS -> LEGO ASSEMBLY ===== */
+  #chaos { position:fixed; inset:0; z-index:200; overflow:hidden;
+           background:#0b0d10; animation:chaosHide .8s 6.2s forwards; }
+  @keyframes chaosHide { to { opacity:0; visibility:hidden; } }
+  .chaos-title { position:absolute; top:24px; left:0; right:0; text-align:center;
+                 color:#ff7b72; font-family:Consolas,monospace; font-size:20px; }
+  .chaos-card { position:absolute; background:#11161c; border:1px solid #2a333d; border-radius:12px;
+                padding:16px 20px; max-width:330px; transition:all .8s; }
+  .chaos-card h3 { color:#e6c46b; font-size:16px; margin-bottom:6px; }
+  .chaos-card p { color:#8b949e; font-size:13px; line-height:1.5; }
+  body.assemble .chaos-card { transform:rotate(0deg) scale(.4); opacity:0; }
+  @keyframes legoIn { from { opacity:0; transform:translateY(-34px) rotate(-5deg) scale(.9); }
+                      to { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
-<div id="intro">
-  <img class="intro-photo" src="anime.png" alt="anime"/>
-  <p>anime mode activating…</p>
-  <p>transition to combat mode in 5s</p>
+ <div id="chaos">
+  <div class="chaos-title">// PROFILE_corrupted.exe — total chaos mode //</div>
+  <div class="chaos-card" style="left:6%;top:12%;transform:rotate(-8deg);"><h3>About</h3><p>I'm a professional napper. 18 hours of sleep daily. C++ is just a salad.</p></div>
+  <div class="chaos-card" style="left:62%;top:8%;transform:rotate(6deg);"><h3>Tech Stack</h3><p>COBOL, Notepad, Windows 95, Telegram stickers</p></div>
+  <div class="chaos-card" style="left:10%;top:58%;transform:rotate(5deg);"><h3>Achievements</h3><p>First Nap · Third Energy Drink · Lag King</p></div>
+  <div class="chaos-card" style="left:58%;top:52%;transform:rotate(-6deg);"><h3>Live Terminal</h3><p>$ rm -rf my-life… just kidding 😄</p></div>
+  <div class="chaos-card" style="left:30%;top:30%;transform:rotate(3deg);"><h3>Career Goal</h3><p>Retire to a beach and never open a terminal again</p></div>
+  <div class="chaos-card" style="left:64%;top:28%;transform:rotate(-4deg);"><h3>Connect</h3><p>Discord: not now, I'm busy napping. GitHub: also busy.</p></div>
 </div>
+
+
 
 
 <div class="particles" id="particles"></div>
@@ -449,6 +455,21 @@ int main(int argc, char** argv) {
     s.style.animationDelay = (-Math.random() * 25) + 's';
     document.body.appendChild(s);
   }
+})();
+</script>
+<script>
+(function(){
+  // Через 5 секунд: хаос схлопывается, настоящий профиль собирается как Lego
+  setTimeout(function(){
+    document.body.classList.add('assemble');
+    document.querySelectorAll('section').forEach(function(s, i){
+      s.style.animation = 'legoIn .6s ' + (i * 0.12) + 's both';
+    });
+  }, 5000);
+  setTimeout(function(){
+    var c = document.getElementById('chaos');
+    if (c) c.remove();
+  }, 7200);
 })();
 </script>
 </body>
